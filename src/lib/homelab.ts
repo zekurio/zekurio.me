@@ -41,7 +41,7 @@ export interface SpecRow {
   entries: SpecEntry[]
 }
 
-// Listed in this order on /homelab.
+// Listed in this order on the homepage.
 export const homelabSystems: HomelabSystem[] = [
   {
     name: "adam",
