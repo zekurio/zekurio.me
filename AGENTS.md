@@ -1,8 +1,8 @@
 # Repository Guidelines
 
 - `zekurio.me` is a small personal Astro site: routes in `src/pages`
-  (`index`, `projects`, `homelab`, `homelab/[slug]`, plus the `zekurio.keys`
-  and `zekurio.gpg` text endpoints), `src/layouts/Base.astro` as the only
+  (`index`, `projects`, `homelab`, `homelab/[slug]`),
+  , `src/layouts/Base.astro` as the only
   layout, shared page pieces (`PageHeader`, `BackLink`) in `src/components`,
   typed helpers and site data (projects, homelab) in `src/lib`, static assets
   in `public/`.
@@ -69,12 +69,7 @@ Valid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes a
 
 ## Repo Patterns
 
-- `src/pages/zekurio.keys.ts` and `zekurio.gpg.ts` mirror
-  `github.com/zekurio.keys|.gpg` byte-for-byte via `src/lib/keys.ts`. They are
-  prerendered at build time, so rotated keys only appear after a redeploy.
-- `public/_headers` pins those two routes to `text/plain`, and
-  `public/.assetsignore` keeps `_worker.js`/`_routes.json` out of the asset
-  upload. Changing either endpoint means checking both files.
+- `public/.assetsignore` keeps `_worker.js` and `_routes.json` out of the asset upload.
 - Islands only when client interactivity is actually needed; everything else
   stays static Astro.
 
@@ -91,6 +86,6 @@ Valid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes a
 - Inline values and helpers used once; keep named intermediates only when they
   explain business logic. Keep synchronous work synchronous.
 - Comment non-obvious constraints and surprising behavior (theme re-application,
-  build-time key fetching), not obvious assignments or control flow.
+  click delegation), not obvious assignments or control flow.
 - Duplicate logic across files is a code smell: extract into `src/lib` or the
   module that already owns it rather than adding isolated local logic.
