@@ -1,0 +1,66 @@
+---
+import portrait from "./motoko.txt?raw";
+
+// Group adjacent characters by shade rather than emitting a span per cell.
+const shades = [".:;", "|+", "░▒", "▓", "█"];
+const pattern = new RegExp(
+    shades.map((shade) => `[${shade}]+`).join("|") + "|\\n",
+    "g",
+);
+const runs = Array.from(portrait.trimEnd().matchAll(pattern), (match) => ({
+    text: match[0],
+    shade: shades.findIndex((shade) => shade.includes(match[0][0])),
+}));
+
+// On a light background, shadows need the densest glyphs.
+const glyphs = shades.join("");
+const lightGlyphs = "█▓▓▒▒░|:.";
+---
+
+<div class="banner" aria-hidden="true">
+    {(["dark", "light"] as const).map((theme) => <pre
+        class={theme}
+    >{runs.map((run) => {
+            if (run.text === "\n") return "\n";
+            const text = theme === "dark" ? run.text : run.text.replace(/./g, (char) => lightGlyphs[glyphs.indexOf(char)]);
+            return <span data-shade={run.shade}>{text}</span>;
+        })}</pre>)}
+</div>
+
+<style>
+    .banner {
+        container-type: inline-size;
+    }
+
+    .light,
+    :global([data-theme="light"]) .dark {
+        display: none;
+    }
+
+    :global([data-theme="light"]) .light {
+        display: block;
+    }
+
+    pre {
+        /* 128 columns, each character is 0.6em wide. */
+        font: 1.29cqw/1.07 monospace;
+        font-variant-ligatures: none;
+        text-align: center;
+        overflow: hidden;
+        background: var(--banner-bg);
+        color: var(--banner-shadow);
+    }
+
+    [data-shade="1"] {
+        color: var(--banner-hair);
+    }
+    [data-shade="2"] {
+        color: var(--banner-skin);
+    }
+    [data-shade="3"] {
+        color: var(--banner-eye);
+    }
+    [data-shade="4"] {
+        color: var(--banner-light);
+    }
+</style>
